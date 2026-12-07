@@ -27,6 +27,11 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           persist-credentials: false
+      - name: Match the host to stock Ubuntu 24.04
+        # GitHub-hosted runners have /opt at 777; the installer of v0.1.181 refuses that.
+        run: |
+          sudo chmod go-w /opt
+          stat -c '%a %U:%G' /opt
       - name: Run migrate.sh
         run: OUT="$RUNNER_TEMP/e2e" bash deploy/e2e/migrate.sh
       - name: Upload evidence
