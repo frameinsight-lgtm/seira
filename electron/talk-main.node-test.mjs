@@ -78,10 +78,9 @@ function harness({ packaged = true, appleSpeech = true, remote = false, register
   return h;
 }
 
-test("every list of the app's windows leaves the talk box and the Glance visor out, so a Dock click with only them left opens the app window", () => {
+test("every list of the app's windows leaves the talk box out", () => {
   assert.equal(main.match(/BrowserWindow\.getAllWindows\(\)/g).length, 1);
-  assert.match(main, /function appWindows\(\) \{\s*return BrowserWindow\.getAllWindows\(\)\.filter\(\(win\) => !isTalkPanel\(win\) && !isGlanceWindow\(win\)\);/);
-  assert.match(main, /import \{ isGlanceWindow \} from "\.\/glance-window\.mjs";/);
+  assert.match(main, /function appWindows\(\) \{\s*return personWindows\(BrowserWindow\.getAllWindows\(\)\);/);
   assert.match(main, /if \(appWindows\(\)\.length === 0\) openWindowForLink\(\);/);
   assert.match(main, /allWindows: \(\) => appWindows\(\)/);
 });

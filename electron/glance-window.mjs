@@ -20,15 +20,15 @@ export function glanceBounds(display, platform, size, topInset = 0) {
 
 /** A display added, removed or changed can move the visor: its saved display may be gone, or back. */
 const SCREEN_EVENTS = Object.freeze(["display-metrics-changed", "display-added", "display-removed"]);
-const inRange = (value, max) => typeof value === "number" && Number.isFinite(value) && value >= 1 && value <= max;
-const DRAG_FAR = 100_000;
+
 const visors = new WeakSet();
 
-/** The visor floats aside and never stands in for the app window: a Dock click or a link with only a visor left opens the app window again. */
 export function isGlanceWindow(win) {
   return visors.has(win);
 }
 
+const inRange = (value, max) => typeof value === "number" && Number.isFinite(value) && value >= 1 && value <= max;
+const DRAG_FAR = 100_000;
 const dragStep = (request) => Boolean(request) && typeof request === "object" && Number.isSafeInteger(request.round) && Number.isSafeInteger(request.gesture) && request.gesture > 0 && [request.dx, request.dy].every((value) => typeof value === "number" && Number.isFinite(value) && Math.abs(value) <= DRAG_FAR);
 
 /**
